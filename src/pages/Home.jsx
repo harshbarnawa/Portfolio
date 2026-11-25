@@ -59,7 +59,7 @@ function Home() {
         window.location.href = "/contact"
         output = "navigating to contact..."
       } else if (lower === "resume") {
-        window.open("/assets/Resume.pdf", "_blank", "noopener,noreferrer")
+        window.open("/assets/Harsh%20Barnawa.pdf", "_blank", "noopener,noreferrer")
         output = "opening resume..."
       } else if (lower === "home") {
         window.location.href = "/"
@@ -333,7 +333,7 @@ function Home() {
           {/* inline buttons — right side */}
           <div className="hero-actions flex flex-wrap items-center justify-end gap-2.5 mt-8">
             <a
-              href="/assets/Resume.pdf"
+              href="/assets/Harsh%20Barnawa.pdf"
               target="_blank"
               rel="noreferrer"
               className={`design-action px-4 py-2 rounded-[16px] text-[11px] uppercase tracking-[2px] border transition duration-300 flex items-center gap-1.5 ${
