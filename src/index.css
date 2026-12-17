@@ -380,11 +380,6 @@ body {
 }
 :root[data-theme="brutal"] #root .design-action {border:2px solid var(--studio-fg) !important;border-radius:2px !important;box-shadow:4px 4px 0 var(--studio-fg);font-weight:800;text-transform:uppercase;}
 :root[data-theme="brutal"] #root .design-action:hover {transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--studio-fg);}
-:root[data-theme="bento"] #root .project-grid {grid-template-columns:repeat(6,minmax(0,1fr));}
-:root[data-theme="bento"] #root .project-tile {grid-column:span 3;}
-:root[data-theme="bento"] #root .project-tile:nth-child(5n+1) {grid-column:span 4;}
-:root[data-theme="bento"] #root .project-tile:nth-child(5n+2) {grid-column:span 2;}
-:root[data-theme="bento"] #root .project-tile:nth-child(5n+1) .project-preview {aspect-ratio:16/8;}
 :root[data-theme="bento"] #root .design-surface {border-radius:28px !important;box-shadow:0 16px 42px rgba(41,57,100,.14),inset 0 1px rgba(255,255,255,.7);}
 :root[data-theme="editorial"] #root .design-surface {border-radius:0 !important;border-width:1px 0 0 !important;box-shadow:none !important;background:transparent !important;}
 :root[data-theme="editorial"] #root .project-grid {grid-template-columns:1fr;}
@@ -397,8 +392,6 @@ body {
 :root[data-theme="maximal"] #root .project-tile:nth-child(odd) {transform:rotate(-.6deg);}
 :root[data-theme="maximal"] #root .design-surface {border:2px solid var(--studio-accent) !important;border-radius:28px 5px 25px 7px !important;box-shadow:9px 10px 0 color-mix(in srgb,var(--studio-accent) 38%,transparent),0 20px 42px rgba(0,0,0,.12);}
 @media(max-width:767px) {
-  :root[data-theme="bento"] #root .project-grid {grid-template-columns:1fr;}
-  :root[data-theme="bento"] #root .project-tile,:root[data-theme="bento"] #root .project-tile:nth-child(5n+1),:root[data-theme="bento"] #root .project-tile:nth-child(5n+2) {grid-column:auto;}
   :root[data-theme="editorial"] #root .project-tile {display:block;}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -502,3 +495,12 @@ body {
   #root .hero-card {padding:22px 17px !important;}
   #root .hero-stat-label {font-size:8px;}
 }
+
+/* Project tiles: equal previews and a branded fallback for missing images. */
+#root .project-cover {
+  color:var(--studio-fg);
+  background:radial-gradient(ellipse at 80% 10%,color-mix(in srgb,var(--project-accent,var(--studio-accent)) 22%,transparent),transparent 65%),var(--studio-surface);
+}
+#root .project-cover-mark {width:2rem;height:3px;border-radius:99px;background:var(--project-accent,var(--studio-accent));}
+#root .project-brand-image {background:#f3f4f6;}
+:root[data-theme="editorial"] #root .project-info {width:100%;}
