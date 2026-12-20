@@ -30,19 +30,23 @@ export const portfolioThemes = [
 ]
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem("portfolioTheme")
-    return portfolioThemes.some((item) => item.id === saved) ? saved : "aurora"
-  })
-  const [mode, setMode] = useState(() => {
-    const saved = localStorage.getItem("portfolioMode")
-    return saved === "dark" ? "dark" : "light"
-  })
+  // Start with the same theme and mode as the background preload in index.html.
+  const [theme, setCurrentTheme] = useState(() => document.documentElement.dataset.theme || "bento")
+  const [mode, setCurrentMode] = useState(() => document.documentElement.dataset.mode || "light")
   const isDark = mode === "dark"
 
+  // Only remember explicit choices so new visits can follow the device setting.
+  function setTheme(next) {
+    setCurrentTheme(next)
+    try { localStorage.setItem("portfolioTheme", next) } catch { /* Storage unavailable */ }
+  }
+
+  function setMode(next) {
+    setCurrentMode(next)
+    try { localStorage.setItem("portfolioMode", next) } catch { /* Storage unavailable */ }
+  }
+
   useEffect(() => {
-    localStorage.setItem("portfolioTheme", theme)
-    localStorage.setItem("portfolioMode", mode)
     document.documentElement.dataset.theme = theme
     document.documentElement.dataset.mode = mode
     document.documentElement.style.colorScheme = mode

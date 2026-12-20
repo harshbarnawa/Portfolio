@@ -468,14 +468,15 @@ body {
   background:linear-gradient(110deg,rgba(255,255,255,.15),transparent 22%,transparent 79%,rgba(255,255,255,.12));
 }
 :root:is([data-theme="liquid"],[data-theme="aurora"]) #root .hero-card > * {position:relative;z-index:1;}
-:root[data-theme="liquid"] #root .hero-intro {font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:500;letter-spacing:-.045em;line-height:1.55;font-size:clamp(1.25rem,2.4vw,1.65rem);}
+:root[data-theme="liquid"] #root .hero-intro {font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:500;letter-spacing:-.045em;line-height:1.55;font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);}
 :root[data-theme="aurora"] #root .hero-intro {font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:400;letter-spacing:-.025em;line-height:1.65;font-size:clamp(1.15rem,2.2vw,1.5rem);}
 :root[data-theme="clay"] #root .hero-intro {font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:600;letter-spacing:-.035em;line-height:1.55;font-size:clamp(1.2rem,2.3vw,1.6rem);}
 :root[data-theme="clay"] #root .hero-card {background:linear-gradient(145deg,var(--clay-top),var(--clay-base) 58%,var(--clay-bottom)) !important;opacity:1;}
 :root[data-theme="clay"] #root .hero-stats {gap:12px;}
 :root[data-theme="clay"] #root .hero-stat {background:var(--clay-base);border-radius:16px;padding:12px 10px;box-shadow:inset 3px 4px 8px var(--clay-shadow),inset -2px -2px 5px var(--clay-highlight);}
 :root[data-theme="clay"] #root .hero-actions .design-action {font-weight:700;}
-:root[data-theme="editorial"] #root .hero-intro {font-family:"Space Grotesk",sans-serif;font-style:normal;font-size:clamp(1.25rem,3vw,2rem);font-weight:600;line-height:1.45;}
+:root[data-theme="bento"] #root .hero-intro {font-size:clamp(1rem,.95rem + .2vw,1.0625rem);line-height:1.65;max-width:64ch;}
+:root[data-theme="editorial"] #root .hero-intro {font-family:"Space Grotesk",sans-serif;font-style:normal;font-size:clamp(1.0625rem,1rem + .4vw,1.3125rem);font-weight:600;line-height:1.5;}
 :root[data-theme="brutal"] #root .hero-intro {font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:800;line-height:1.35;font-size:clamp(1.3rem,3vw,2rem);}
 :root[data-theme="monochrome"] #root .hero-intro {font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:500;line-height:1.5;}
 :root[data-theme="retro"] #root .hero-intro {font-family:"DM Mono",monospace;font-style:normal;font-size:clamp(1rem,2vw,1.25rem);line-height:1.7;}

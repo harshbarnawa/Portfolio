@@ -58,13 +58,18 @@
             maximal: "maximalist-collage"
           };
           const savedTheme = localStorage.getItem("portfolioTheme");
-          const theme = themeNames[savedTheme] || "aurora";
-          const mode = localStorage.getItem("portfolioMode") === "dark" ? "dark" : "light";
+          const theme = Object.hasOwn(themeNames, savedTheme) ? savedTheme : "bento";
+          const savedMode = localStorage.getItem("portfolioMode");
+          const mode = savedMode === "light" || savedMode === "dark"
+            ? savedMode
+            : (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.dataset.mode = mode;
           const preload = document.createElement("link");
           preload.rel = "preload";
           preload.as = "image";
           preload.fetchPriority = "high";
-          preload.href = `/assets/backgrounds/${mode}-${theme}-v1.webp`;
+          preload.href = `/assets/backgrounds/${mode}-${themeNames[theme]}-v1.webp`;
           document.head.appendChild(preload);
         } catch {}
       })();
