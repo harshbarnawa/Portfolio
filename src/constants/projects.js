@@ -1,44 +1,89 @@
 export const ProjectsData = [
   {
-    "title": "PixelDraw3D",
-    "live": "https://pixeldraw3d.vercel.app/",
-    "repo": "https://github.com/harshbarnawa/pixeldraw3d",
-    "desc": "AI-powered 3D pixel art generator that transforms text prompts into voxel models with live preview, export support and a modern responsive interface.",
-    "image": "/assets/pixeldraw3d.png",
-    "category": "AI / Creative tools"
-  },
-  {
-    "title": "BNB — Board N Byte",
-    "live": "https://bnb-phi-woad.vercel.app",
-    "repo": "https://github.com/harshbarnawa/BNB",
-    "desc": "Full-stack technology retail and services platform for PC components, custom builds, product management, customer orders and admin analytics.",
-    "category": "Full-stack / E-commerce",
-    "image": "https://raw.githubusercontent.com/harshbarnawa/BNB/9b5f4314348d7975ea586a7895c29790697180e7/frontend/public/og-bnb.png",
-    "imageFit": "contain"
+    "title": "BNB Learning",
+    "repo": "https://github.com/harshbarnawa/bnb-learning",
+    "desc": "Students learn to code by building web apps step by step. They choose a project, complete guided tasks and get feedback on the code they submit through GitHub.",
+    "category": "EdTech / Full-stack",
+    "coverAccent": "#16b98a",
+    "live": "https://bnb-learning.vercel.app/",
+    "image": "/assets/bnb-learning.webp",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Express",
+      "PostgreSQL"
+    ],
+    "metric": "10 projects · 45 guided tasks",
+    "study": [
+      "Students need a clear next step when a project gets difficult. Each project has phases, task instructions and progress tracking, so students can return to unfinished work.",
+      "The platform checks submitted GitHub commits against each task. It inspects HTML, CSS and JSX and tests JavaScript functions in QuickJS. Failed checks tell students what to revisit.",
+      "I used PostgreSQL transactions and row locks to keep progress and credit awards consistent when two submissions arrive together."
+    ]
   },
   {
     "title": "OpenGuido",
     "live": "https://openguido.vercel.app/",
-    "repo": "https://github.com/harshbarnawa/OpenGuidos",
-    "desc": "VS Code extension for easy code snippets, custom commands, competitive programming toolkit and faster development workflow.",
+    "repo": "https://github.com/harshbarnawa/OpenGuido",
+    "desc": "Find C++, Python, Git and Linux examples in VS Code, even offline. Search by task, preview a snippet and insert it directly into the editor.",
     "image": "/assets/openguido.png",
-    "category": "Developer tools"
-  },
-  {
-    "title": "BNB Learning",
-    "repo": "https://github.com/harshbarnawa/bnb-learning",
-    "desc": "Project-based developer learning platform being built around guided coding tasks, code verification, XP, achievements and rewards.",
-    "category": "EdTech / Full-stack",
-    "status": "In development",
-    "coverAccent": "#16b98a"
+    "category": "Developer tools",
+    "marketplace": "https://marketplace.visualstudio.com/items?itemName=HarshBarnawa.openguido",
+    "stack": [
+      "TypeScript",
+      "VS Code API",
+      "Fuse.js"
+    ],
+    "metric": "1,158 offline snippets and commands",
+    "study": [
+      "Developers often know what they want to do but forget the function name. I mapped 392 search phrases to titles and aliases, then used weighted fuzzy matching to rank results.",
+      "I traced a search indexing bug to nine missing Python datasets. Restoring 194 snippets expanded the searchable catalog from 964 to 1,158 entries, a 20% increase."
+    ]
   },
   {
     "title": "AnoChat",
     "live": "https://anochat.vercel.app",
     "repo": "https://github.com/harshbarnawa/anochat",
-    "desc": "Anonymous real-time group chat with temporary rooms, invite links, short join codes and formatted code sharing. Built with React and Socket.IO.",
+    "desc": "Share messages and formatted code in temporary group chats. Join with a link or an eight-character code, without creating an account.",
     "category": "Real-time / Web app",
-    "coverAccent": "#64748b"
+    "coverAccent": "#64748b",
+    "image": "/assets/anochat.webp",
+    "stack": [
+      "React",
+      "Node.js",
+      "Socket.IO",
+      "Web Crypto"
+    ],
+    "metric": "2–10 participants · 5, 10 or 30 minute rooms",
+    "study": [
+      "Moving code between devices can be awkward when signing in is inconvenient. I used Socket.IO to keep membership and messages in sync while preserving indentation and line breaks.",
+      "Browsers encrypt messages with AES-GCM. The server holds messages in memory for up to five minutes and closes each room on its own timer. I tested delivery across three simultaneous browser sessions."
+    ]
+  },
+  {
+    "title": "PixelDraw3D",
+    "live": "https://pixeldraw3d.vercel.app/",
+    "repo": "https://github.com/harshbarnawa/pixeldraw3d",
+    "desc": "Draw pixel art or convert an image into a grid, preview it in 3D and export the result as an OBJ or GLB model.",
+    "image": "/assets/pixeldraw3d.png",
+    "category": "Graphics / Creative tools",
+    "stack": [
+      "React",
+      "Three.js",
+      "React Three Fiber"
+    ],
+    "metric": "Up to 12,500 cubes in one mesh",
+    "study": [
+      "A filled 50 × 50 grid with five layers can contain 12,500 cubes. Creating a separate mesh for every cube would add thousands of objects to the scene.",
+      "I used Three.js instancing to share geometry across cubes and update their positions and colors as the drawing changes. The editor also supports flood fill, mirror drawing and undo."
+    ]
+  },
+  {
+    "title": "BNB — Board N Byte",
+    "live": "https://boardnbyte.vercel.app/",
+    "repo": "https://github.com/harshbarnawa/BNB",
+    "desc": "Browse PC components and request custom builds or digital services. An admin dashboard manages listings and enquiries.",
+    "category": "Full-stack / E-commerce",
+    "image": "/assets/bnb.webp"
   },
   {
     "title": "1ClickStat",
@@ -49,15 +94,15 @@ export const ProjectsData = [
     "category": "Data analytics"
   },
   {
-    "title": "chessBee",
+    "title": "ChessBee",
     "live": "https://chessbee.vercel.app/",
     "repo": "https://github.com/harshbarnawa/chessbee",
-    "desc": "Online/Offline chess platform with authentication, realtime gameplay logic and custom UI systems.",
+    "desc": "Play chess locally or online with live moves, timers and rematches.",
     "image": "/assets/chessbee.png",
     "category": "Real-time / Gaming"
   },
   {
-    "title": "editostudios",
+    "title": "Edito Studios",
     "live": "https://edito-studios.vercel.app/",
     "repo": "https://github.com/harshbarnawa/editoStudios",
     "desc": "Minimal creative agency website built with React and modern frontend interactions.",
@@ -85,8 +130,7 @@ export const ProjectsData = [
     "desc": "Academic civic issue reporting prototype with citizen, admin and student dashboards, Naive Bayes issue classification and solution tracking.",
     "category": "Civic tech / ML",
     "status": "Academic prototype",
-    "image": "https://raw.githubusercontent.com/harshbarnawa/samadhan-setu/0906150bd735ddef914c0832339d435883121055/assets/logo.webp",
-    "imageFit": "contain"
+    "image": "/assets/samadhan-setu.webp"
   },
   {
     "title": "Python Project Hub",
@@ -97,3 +141,5 @@ export const ProjectsData = [
     "image": "https://raw.githubusercontent.com/harshbarnawa/python-project-hub/9e68f83f8600221fbaa3f0ef256181ad48ef3df9/IMG/studentdashboard.png"
   }
 ]
+
+export const featuredProjects = ProjectsData.filter((project) => project.study)

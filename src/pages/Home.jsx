@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from "react"
 
 import Layout from "../components/Layout"
-import ContributionGraph from "../components/ContributionGraph"
+import HomeSections from "../components/HomeSections"
+import { ProjectsData } from "../constants/projects"
 import { useTheme } from "../context/ThemeContext"
-import { SkillsData, ExploringData, Quotes } from "../constants/skills"
+import { Quotes } from "../constants/skills"
 
 function Home() {
   const { isDark: darkMode } = useTheme()
@@ -46,6 +47,10 @@ function Home() {
       } else if (lower === "linkedin") {
         window.open("https://linkedin.com/in/harsh-barnawa", "_blank", "noopener,noreferrer")
         output = "opening linkedin..."
+      } else if (lower === "about") {
+        setTerminalOpen(false)
+        document.getElementById("about")?.scrollIntoView()
+        output = "about Harsh"
       } else if (lower === "blog") {
         window.location.href = "/blog"
         output = "navigating to blog..."
@@ -74,6 +79,7 @@ function Home() {
         output = `
   help       - show this list
   home       - navigate to home
+  about      - read my introduction
   projects   - view projects
   blog       - go to blog
   renderer   - go to renderer
@@ -132,9 +138,9 @@ function Home() {
   }
 
   const quickStats = [
-    { label: "projects", value: "10+" },
-    { label: "CP problems", value: "200+" },
-    { label: "Codeforces", value: "Rating 1200+" },
+    { label: "projects", value: String(ProjectsData.length) },
+    { label: "Problems solved", value: "300+" },
+    { label: "Codeforces rating", value: "1100+" },
   ]
 
   return (
@@ -239,7 +245,7 @@ function Home() {
         </div>
       )}
 
-      <section className="relative z-10 max-w-3xl mx-auto px-5 md:px-6 pt-40 md:pt-52 pb-24 md:pb-28">
+      <section className="relative z-10 max-w-3xl mx-auto px-5 md:px-6 pt-28 md:pt-36 pb-16 md:pb-20">
         {/* Terminal button */}
         <div
           onClick={() => setTerminalOpen(true)}
@@ -247,7 +253,7 @@ function Home() {
           role="button"
           tabIndex={0}
           aria-label="Open terminal"
-          className={`design-action mb-8 flex items-center justify-between rounded-[16px] border px-4 py-3 cursor-pointer transition-all duration-300 ${
+          className={`design-action mb-5 flex items-center justify-between rounded-[16px] border px-4 py-3 cursor-pointer transition-all duration-300 ${
             darkMode
               ? "border-[#262626] bg-[#141414] hover:bg-[#181818]"
               : "border-[#d8d8d8] bg-[#f3f3f3] hover:bg-[#ececec]"
@@ -284,14 +290,11 @@ function Home() {
               : "border-[#d8d8d8] bg-[#efefef]/70"
           }`}
         >
-          <div className="flex items-center justify-between mb-10">
-            <p
-              className={`text-[11px] uppercase tracking-[3px] ${
-                darkMode ? "text-[#727272]" : "text-[#8a8a8a]"
-              }`}
-            >
-              harsh barnawa
-            </p>
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h1 className="profile-label">harsh barnawa</h1>
+              <p className="text-[13px] font-medium mt-1">Full-stack developer</p>
+            </div>
             <img
               src="/me.jpeg"
               alt="Harsh Barnawa profile photo"
@@ -332,6 +335,7 @@ function Home() {
 
           {/* inline buttons — right side */}
           <div className="hero-actions flex flex-wrap items-center justify-end gap-2.5 mt-8">
+            <a href="#about" className="work-link text-[13px] font-medium mr-auto py-2">About ↓</a>
             <a
               href="/assets/Harsh%20Barnawa.pdf"
               target="_blank"
@@ -357,140 +361,7 @@ function Home() {
           </div>
         </div>
 
-        {/* Links — Codeforces · LeetCode · Google */}
-        <div className="mb-10 mt-14">
-          <p
-            className={`text-[11px] uppercase tracking-[3px] mb-2 ${
-              darkMode ? "text-[#7a7a7a]" : "text-[#8a8a8a]"
-            }`}
-          >
-            subtle fun facts about me
-          </p>
-          <div className="flex flex-wrap gap-3 mb-4">
-            <a
-              href="https://codeforces.com/profile/harshbarnawa.info"
-              target="_blank"
-              rel="noreferrer"
-              className={`design-action px-4 py-2 rounded-full text-[13px] border transition ${
-                darkMode
-                  ? "border-[#303030] bg-[#161616] text-[#cfcfcf] hover:bg-[#202020]"
-                  : "border-[#d5d5d5] bg-white text-[#444] hover:bg-gray-50"
-              }`}
-            >
-              Codeforces ↗
-            </a>
-            <a
-              href="https://leetcode.com/u/harshtemp/"
-              target="_blank"
-              rel="noreferrer"
-              className={`px-4 py-2 rounded-full text-[13px] border transition ${
-                darkMode
-                  ? "border-[#303030] bg-[#161616] text-[#cfcfcf] hover:bg-[#202020]"
-                  : "border-[#d5d5d5] bg-white text-[#444] hover:bg-gray-50"
-              }`}
-            >
-              LeetCode ↗
-            </a>
-            <a
-              href="https://x.com/harshbarnawa/status/1958236925476712811?s=20"
-              target="_blank"
-              rel="noreferrer"
-              className={`px-4 py-2 rounded-full text-[13px] border transition ${
-                darkMode
-                  ? "border-[#303030] bg-[#161616] text-[#cfcfcf] hover:bg-[#202020]"
-                  : "border-[#d5d5d5] bg-white text-[#444] hover:bg-gray-50"
-              }`}
-            >
-              Google Student Ambassador ↗
-            </a>
-          </div>
-          <p
-            className={`text-[14px] leading-[1.8] ${
-              darkMode ? "text-[#666]" : "text-[#8a8a8a]"
-            }`}
-          >
-            and grinding my github like this ↓
-          </p>
-        </div>
-
-        {/* Interactive contribution graph */}
-        <div
-          className={`design-surface border rounded-[20px] p-5 mb-10 ${
-            darkMode
-              ? "border-[#262626] bg-[#151515]/70"
-              : "border-[#d8d8d8] bg-[#efefef]/70"
-          }`}
-        >
-          <ContributionGraph />
-        </div>
-
-        {/* Skills — pills */}
-        <div className="mb-6">
-          <p
-            className={`text-[11px] uppercase tracking-[3px] mb-4 ${
-              darkMode ? "text-[#7a7a7a]" : "text-[#8a8a8a]"
-            }`}
-          >
-            skills
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            {SkillsData.map(({ name, level }) => (
-              <div key={name} className="group relative">
-                <span
-                  className={`border rounded-full px-3.5 py-1.5 text-[12px] transition duration-300 ${
-                    darkMode
-                      ? "border-[#2b2b2b] bg-[#171717]/70 text-[#cfcfcf]"
-                      : "border-[#d4d4d4] bg-[#f2f2f2]/70 text-[#4a4a4a]"
-                  }`}
-                >
-                  {name}
-                </span>
-                <span
-                  className={`absolute -top-1 -right-1 w-2 h-2 rounded-full border-2 ${
-                    darkMode ? "border-[#111]" : "border-[#ededeb]"
-                  } ${
-                    level === "advanced"
-                      ? "bg-[#28c840]"
-                      : level === "intermediate"
-                        ? "bg-[#febc2e]"
-                        : "bg-[#ff5f57]"
-                  }`}
-                  title={level}
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Tools */}
-          <div className="mt-5">
-            <div className="flex flex-wrap gap-2.5">
-              {ExploringData.map((item) => (
-                <span
-                  key={item}
-                  className={`border rounded-full px-3.5 py-1.5 text-[12px] italic ${
-                    darkMode
-                      ? "border-[#262626] text-[#8f8f8f]"
-                      : "border-[#d6d6d6] text-[#666]"
-                  }`}
-                >
-                  {item} ✦
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Click here to see more work */}
-        <a
-          href="/projects"
-          className={`design-action block w-full text-center border rounded-[16px] px-5 py-4 text-[13px] transition duration-300 ${
-            darkMode
-              ? "border-[#2b2b2b] bg-[#171717]/70 text-[#a1a1a1] hover:bg-[#202020] hover:text-white"
-              : "border-[#d4d4d4] bg-[#f2f2f2]/70 text-[#666] hover:bg-[#e8e8e8] hover:text-[#333]"
-          }`}
-        >
-          click here to see more work →
-        </a>
+        <HomeSections />
       </section>
     </Layout>
   )

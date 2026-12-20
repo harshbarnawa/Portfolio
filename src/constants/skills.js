@@ -1,36 +1,12 @@
-export const SkillsData = [
-  { name: "React", level: "advanced" },
-  { name: "Next.js", level: "intermediate" },
-  { name: "Node.js", level: "intermediate" },
-  { name: "Express", level: "intermediate" },
-  { name: "MongoDB", level: "intermediate" },
-  { name: "Tailwind", level: "advanced" },
-  { name: "JavaScript", level: "advanced" },
-  { name: "TypeScript", level: "intermediate" },
-  { name: "Python", level: "intermediate" },
-  { name: "C++", level: "advanced" },
-  { name: "SQL", level: "intermediate" },
-  { name: "Git", level: "advanced" },
-  { name: "Numpy", level: "intermediate" },
-  { name: "Pandas", level: "advanced" },
-  { name: "Matplotlib", level: "intermediate" },
-  { name: "Pytorch", level: "intermediate" },
+export const skillGroups = [
+  ["Languages", ["TypeScript", "JavaScript", "Python", "C++", "SQL", "Go"]],
+  ["Frontend", ["React", "Next.js", "Tailwind CSS", "HTML", "CSS", "Three.js"]],
+  ["Backend", ["Node.js", "Express", "REST APIs", "Socket.IO", "Django"]],
+  ["Data", ["PostgreSQL", "MongoDB", "MySQL", "Prisma", "NumPy", "pandas", "Matplotlib"]],
+  ["Tools", ["Git", "GitHub Actions", "Docker", "Linux", "Postman", "VS Code", "Figma"]],
+  ["Deployment", ["Vercel", "Render", "Neon", "Netlify", "Railway"]],
+  ["Learning", ["PyTorch", "Machine learning"]],
 ]
-
-export const ExploringData = ["ai tools", "backend"]
-
-export const ToolsData = [
-  "VS Code",
-  "Figma",
-  "Postman",
-  "Docker",
-  "Linux",
-  "Vercel",
-  "Netlify",
-  "Railway",
-]
-
-export const FunFacts = ["music", "badminton", "anime", "editing"]
 
 export const Quotes = [
   "Code is like humor. When you have to explain it, it's bad.",

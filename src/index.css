@@ -504,3 +504,76 @@ body {
 #root .project-cover-mark {width:2rem;height:3px;border-radius:99px;background:var(--project-accent,var(--studio-accent));}
 #root .project-brand-image {background:#f3f4f6;}
 :root[data-theme="editorial"] #root .project-info {width:100%;}
+
+/* Profile and work share the surfaces and colors of the selected theme. */
+#root .profile-label {
+  color: var(--studio-fg);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+#root .profile-heading {
+  color: var(--studio-fg);
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.032em;
+}
+#root .home-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.6rem; margin-top: 1.25rem; }
+#root .compact-surface {
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--studio-radius);
+  color: var(--studio-fg);
+  background: color-mix(in srgb, var(--studio-surface) 86%, transparent);
+}
+#root .availability-dot {
+  display: inline-block;
+  width: .52rem;
+  height: .52rem;
+  background: #16b981;
+  box-shadow: 0 0 0 3px #16b98122;
+  border-radius: 50%;
+  flex: none;
+}
+#root .profile-link { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#root .work-link { color: inherit; text-underline-offset: 4px; }
+#root .work-link:hover, #root .work-study summary:hover { text-decoration: underline; }
+#root :is(.work-link, .work-study summary, .profile-link):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#root .project-tile, #root .hero-stat-label { color: var(--studio-fg); }
+#root .hero-stat-label { opacity: .8; font-size: 10px; letter-spacing: .075em; }
+#root .project-info { overflow-wrap: anywhere; }
+#root .skill-line { display: grid; grid-template-columns: 7rem minmax(0,1fr); align-items: baseline; gap: .75rem; }
+#root .skill-line + .skill-line { margin-top: .85rem; }
+#root .skill-name {
+  display: inline-block;
+  font-size: .8rem;
+  padding: .25rem .65rem;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--studio-fg) 18%, transparent);
+  background: color-mix(in srgb, var(--studio-surface) 42%, transparent);
+}
+#root .activity-scroll { max-width: 100%; overflow-x: auto; padding-block: 4px; }
+#root .activity-body { min-width: 550px; }
+#root .activity-body .month-mark { min-width: 0; white-space: nowrap; }
+#root .activity-body .week-labels { display: grid; grid-template-rows: repeat(7,1fr); width: 29px; }
+@media (min-width:768px) and (max-width:1279px) {
+  #root [data-page-content="projects"] > section, #root [data-page-content="home"] > section,
+  #root [data-page-content="contact"] > section { padding-inline-end: 5.25rem; }
+  #root [data-page-content="home"] > section { max-width: 52rem; }
+}
+@media (max-width: 767px) {
+  #root .home-sections { gap: 2rem; }
+  #root .skill-line { grid-template-columns: 1fr; gap: .4rem; }
+  #root .hero-actions > a.work-link { display: inline-flex; flex: 0 0 auto; font-size: 12px; letter-spacing: normal; }
+  #root .hero-stat-label { font-size: 9px; }
+}
+@media (max-width: 380px) {
+  #root .hero-actions > a.design-action { padding-inline: .4rem; font-size: 9px; }
+  #root .hero-actions { gap: .45rem; }
+}

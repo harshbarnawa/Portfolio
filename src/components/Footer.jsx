@@ -13,7 +13,7 @@ function Footer() {
       <div
         className={`max-w-3xl mx-auto px-5 md:px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] ${isDark ? "text-[#7a7a7a]" : "text-[#8a8a8a]"}`}
       >
-        <p>© 2026 Harsh Barnawa</p>
+        <p>© {new Date().getFullYear()} Harsh Barnawa</p>
         <p>Built by Harsh Barnawa</p>
       </div>
     </footer>

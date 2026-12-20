@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react"
 import { useTheme } from "../context/ThemeContext"
 
-const API_URL =
-  "https://github-contributions-api.jogruber.de/v4/harshbarnawa?y=2026"
+const API_URL = "https://github-contributions-api.jogruber.de/v4/harshbarnawa"
 
 function pad(n) {
   return String(n).padStart(2, "0")
@@ -14,6 +13,7 @@ function fmtDate(d) {
 
 function ContributionGraph() {
   const { isDark: darkMode } = useTheme()
+  const year = new Date().getFullYear()
   const [weeks, setWeeks] = useState([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -23,12 +23,17 @@ function ContributionGraph() {
   useEffect(() => {
     let cancelled = false
 
-    fetch(API_URL)
-      .then((r) => r.json())
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 9000)
+    fetch(`${API_URL}?y=${year}`, { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error("Contribution data unavailable")
+        return r.json()
+      })
       .then((data) => {
         if (cancelled) return
 
-        const totalContributions = data.total?.["2026"] || 0
+        const totalContributions = data.total?.[year] ?? 0
         setTotal(totalContributions)
 
         // Build lookup: date string → { count, level }
@@ -40,25 +45,18 @@ function ContributionGraph() {
           map[c.date] = { count: c.count, level }
         }
 
-        // Find the first Sunday on or before the first data date
-        const firstDate = new Date(data.contributions[0]?.date + "T00:00:00")
-        if (!firstDate || isNaN(firstDate)) {
-          setError(true)
-          setLoading(false)
-          return
-        }
-        const start = new Date(firstDate)
-        start.setDate(firstDate.getDate() - firstDate.getDay()) // go to Sunday
-
-        // Build 53 weeks (full year grid)
+        if (!data.contributions?.length) throw new Error("No contribution data")
+        const start = new Date(year, 0, 1)
+        start.setDate(start.getDate() - start.getDay())
+        const end = new Date(year, 11, 31)
         const allWeeks = []
         const current = new Date(start)
 
-        for (let w = 0; w < 53; w++) {
+        while (current <= end) {
           const week = []
           for (let d = 0; d < 7; d++) {
             const ds = fmtDate(current)
-            const entry = map[ds]
+            const entry = current.getFullYear() === year ? map[ds] : null
             week.push({
               date: ds,
               count: entry ? entry.count : 0,
@@ -69,6 +67,7 @@ function ContributionGraph() {
           allWeeks.push(week)
         }
 
+        setError(false)
         setWeeks(allWeeks)
         setLoading(false)
       })
@@ -78,11 +77,14 @@ function ContributionGraph() {
           setLoading(false)
         }
       })
+      .finally(() => clearTimeout(timer))
 
     return () => {
       cancelled = true
+      controller.abort()
+      clearTimeout(timer)
     }
-  }, [])
+  }, [year])
 
   // Level → opacity for monochrome look
   const getOpacity = (level) => {
@@ -92,24 +94,12 @@ function ContributionGraph() {
 
   const dayLabels = ["", "Mon", "", "Wed", "", "Fri", ""]
 
-  // Calculate month labels for each column
-  const monthLabels = []
-  for (let wi = 0; wi < weeks.length; wi++) {
-    const week = weeks[wi]
-    for (let di = 0; di < week.length; di++) {
-      const d = week[di]
-      if (d.count > 0 || d.level > 0) {
-        const date = new Date(d.date + "T00:00:00")
-        if (date.getDate() <= 7) {
-          const label = date.toLocaleDateString("en-US", { month: "short" })
-          if (!monthLabels.length || monthLabels[monthLabels.length - 1].label !== label) {
-            monthLabels.push({ week: wi, label })
-          }
-        }
-        break
-      }
-    }
-  }
+  // Anchor labels to the calendar even if a month has no activity.
+  const monthLabels = weeks.map((week) => {
+    const first = week.find((day) => day.date.startsWith(year + "-") && day.date.endsWith("-01"))
+    if (!first) return ""
+    return new Date(first.date + "T00:00:00").toLocaleDateString("en-US", { month: "short" })
+  })
 
   if (loading) {
     return (
@@ -120,7 +110,7 @@ function ContributionGraph() {
             : "border-[#d8d8d8] bg-[#efefef]/70"
         }`}
       >
-        <p className={`text-[12px] ${darkMode ? "text-[#555]" : "text-[#999]"}`}>
+        <p className={`text-[12px] ${darkMode ? "text-[#bbb]" : "text-[#575757]"}`}>
           loading contributions...
         </p>
       </div>
@@ -153,92 +143,94 @@ function ContributionGraph() {
   const cellColor = darkMode ? "#e5e5e5" : "#2f2f2f"
 
   return (
-    <div className="relative select-none">
-      {/* Month labels */}
-      <div
-        className={`flex text-[10px] mb-[3px] ${
-          darkMode ? "text-[#555]" : "text-[#999]"
-        }`}
-        style={{ paddingLeft: "32px" }}
-      >
-        {Array.from({ length: numWeeks }).map((_, wi) => {
-          const ml = monthLabels.find((m) => m.week === wi)
-          return (
-            <div key={wi} className="flex-1 text-left">
-              {ml ? ml.label : ""}
-            </div>
-          )
-        })}
-      </div>
-
-      {/* Graph area: day labels + grid */}
-      <div className="flex gap-[3px]">
-        {/* Day labels column */}
-        <div className="flex flex-col gap-[2px] pt-0">
-          {dayLabels.map((label, i) => (
-            <div
-              key={i}
-              className={`text-[10px] leading-none flex items-center justify-end pr-1.5 h-[11px] ${
-                darkMode ? "text-[#555]" : "text-[#999]"
-              }`}
-              style={{ marginBottom: "2px" }}
-            >
-              {label}
-            </div>
-          ))}
+    <div className="relative select-none activity-scroll">
+      <div className="activity-body">
+        {/* Month labels */}
+        <div
+          className={`flex text-[10px] mb-[3px] ${
+            darkMode ? "text-[#bbb]" : "text-[#575757]"
+          }`}
+          style={{ paddingLeft: "32px" }}
+        >
+          {Array.from({ length: numWeeks }).map((_, wi) => {
+            const ml = monthLabels[wi]
+            return (
+              <div key={wi} className="month-mark flex-1 text-left">
+                {ml}
+              </div>
+            )
+          })}
         </div>
 
-        {/* Grid container — overflow-hidden, no scroll */}
-        <div className="flex-1 overflow-hidden">
-          <div
-            className="grid"
-            style={{
-              display: "grid",
-              gridTemplateColumns: `repeat(${numWeeks}, 1fr)`,
-              gridTemplateRows: "repeat(7, 1fr)",
-              gridAutoFlow: "column",
-              gap: "2px",
-            }}
-          >
-            {allCells.map((day, i) => (
+        {/* Graph area: day labels + grid */}
+        <div className="flex gap-[3px]">
+          {/* Day labels column */}
+          <div className="week-labels">
+            {dayLabels.map((label, i) => (
               <div
                 key={i}
-                className="relative"
-                style={{ aspectRatio: "1" }}
-                onMouseEnter={(e) => {
-                  const rect = e.currentTarget.getBoundingClientRect()
-                  setTooltip({
-                    x: rect.left + rect.width / 2,
-                    y: rect.top - 8,
-                    date: day.date,
-                    count: day.count,
-                  })
-                }}
-                onMouseLeave={() => setTooltip(null)}
+                className={`text-[10px] leading-none flex items-center justify-end pr-1.5 ${
+                  darkMode ? "text-[#bbb]" : "text-[#575757]"
+                }`}
               >
-                <div
-                  className="absolute inset-0 rounded-[2px] transition-opacity duration-100"
-                  style={{
-                    opacity: getOpacity(day.level),
-                    backgroundColor: cellColor,
-                  }}
-                />
+                {label}
               </div>
             ))}
           </div>
+
+          {/* Grid container — overflow-hidden, no scroll */}
+          <div className="flex-1 overflow-hidden">
+            <div
+              className="grid"
+              style={{
+                display: "grid",
+                gridTemplateColumns: `repeat(${numWeeks}, 1fr)`,
+                gridTemplateRows: "repeat(7, 1fr)",
+                gridAutoFlow: "column",
+                gap: "2px",
+              }}
+            >
+              {allCells.map((day, i) => (
+                <div
+                  key={i}
+                  className="relative"
+                  style={{ aspectRatio: "1" }}
+                  onMouseEnter={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect()
+                    setTooltip({
+                      x: rect.left + rect.width / 2,
+                      y: rect.top - 8,
+                      date: day.date,
+                      count: day.count,
+                    })
+                  }}
+                  onMouseLeave={() => setTooltip(null)}
+                >
+                  <div
+                    className="absolute inset-0 rounded-[2px] transition-opacity duration-100"
+                    style={{
+                      opacity: getOpacity(day.level),
+                      backgroundColor: cellColor,
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
+
       </div>
 
       {/* Total */}
       <div
         className={`mt-3 text-[10px] ${
-          darkMode ? "text-[#555]" : "text-[#999]"
+          darkMode ? "text-[#bbb]" : "text-[#575757]"
         }`}
       >
         <strong className={darkMode ? "text-[#aaa]" : "text-[#666]"}>
           {total.toLocaleString()}
         </strong>{" "}
-        contributions in the last year
+        contributions in {year}
       </div>
 
       {/* Tooltip */}

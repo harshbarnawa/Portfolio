@@ -45,7 +45,7 @@ function Navbar() {
           {location.pathname === "/" && <div className="flex justify-center mt-1"><span className={`w-1 h-1 rounded-full ${isDark ? "bg-white" : "bg-[#2f2f2f]"}`} /></div>}
         </div>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4">
           <div className="flex items-center gap-5 text-[10px] uppercase tracking-[1.7px]">
             {NavLinks.map(({ to, label }) => (
               <NavLink key={to} to={to} className={({ isActive }) => `transition-colors ${isActive ? (isDark ? "text-white" : "text-[#222]") : (isDark ? "text-[#b5b5b5] hover:text-white" : "text-[#777] hover:text-black")}`}>
@@ -57,7 +57,7 @@ function Navbar() {
           {modeToggle}
         </div>
 
-        <div className="md:hidden flex items-center gap-3">
+        <div className="lg:hidden flex items-center gap-3">
           {modeToggle}
           <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} className="flex flex-col gap-1 p-1">
             <span className={`w-5 h-[1.5px] ${isDark ? "bg-white" : "bg-black"}`} />
@@ -68,7 +68,7 @@ function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className={`design-surface md:hidden border-t px-5 py-5 flex flex-col gap-5 text-[11px] uppercase tracking-[2px] relative z-20 ${isDark ? "border-white/15 bg-[#10151a]/95 text-[#bbb]" : "border-black/10 bg-white/90 text-[#777]"}`}>
+        <div className={`design-surface lg:hidden border-t px-5 py-5 flex flex-col gap-5 text-[11px] uppercase tracking-[2px] relative z-20 ${isDark ? "border-white/15 bg-[#10151a]/95 text-[#bbb]" : "border-black/10 bg-white/90 text-[#777]"}`}>
           <div className="flex flex-wrap items-center gap-4 self-start">{themePicker}</div>
           {NavLinks.map(({ to, label }) => (
             <Link key={to} to={to} onClick={() => setMenuOpen(false)} className={location.pathname === to ? (isDark ? "text-white" : "text-black") : "opacity-70"}>
