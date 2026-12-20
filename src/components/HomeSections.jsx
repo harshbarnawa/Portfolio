@@ -79,7 +79,9 @@ function Background() {
             <p className="mt-1 text-[14px] leading-relaxed">I helped students on campus discover Google tools and student programs.</p>
           </div>
           <div>
-            <h3 className="text-[15px] font-semibold">TiE Global Summit 2026</h3>
+            <h3 className="text-[15px] font-semibold">
+              <a className="work-link" href="https://x.com/harshbarnawa/status/2134541664387727678" target="_blank" rel="noopener noreferrer">TiE Global Summit 2026 ↗</a>
+            </h3>
             <p className="mt-1 text-[14px] leading-relaxed">I volunteered with the event team in Indore and met founders from around the world.</p>
           </div>
         </div>
